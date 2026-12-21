@@ -143,6 +143,11 @@ daf_header <- htmltools::tagList(
     "Data begin in tax year 2021 because this is the first year that full nonprofit 990 e-file records are available from the IRS."
   ),
   htmltools::p(
+    "These figures come from Form 990 returns as organizations filed them with the IRS. Returns reach the IRS over several years, so figures for recent years are subject to change, but a vast majority of returns are already in. NCCS reports the values as filed and does not adjust them, so they may differ from figures published elsewhere. NCCS leaves out a number of funds only when it is clearly a reporting error, and lists every value it leaves out in the ",
+    htmltools::a(href = "https://nccs.urban.org/nccs/changelog/", "NCCS changelog"),
+    "."
+  ),
+  htmltools::p(
     "The chart below shows DAF data for all private foundations. Select the nonprofit sizes, geographies, and date range you're interested in to create a custom chart. Use the tabs above the chart to view your selections broken out by subsector, geography, or size."
   ),
   htmltools::p(
