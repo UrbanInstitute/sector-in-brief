@@ -26,16 +26,16 @@ test_that("daf.parquet DAF Proportion path keeps NA dollar rows", {
   expect_true(any(out$`Has DAF` == 0))
 })
 
-test_that("daf.parquet Number of DAFs view applies the <= 50000 outlier filter", {
+test_that("daf.parquet Number of DAFs view keeps the largest sponsors and drops blank counts", {
   path <- withr::local_tempfile(fileext = "daf.parquet")
   fx <- make_daf_fixture()
-  fx$`Number of DAFs`[1] <- 60000L  # outlier
+  fx$`Number of DAFs`[1] <- 190193L  # a cell that holds a national sponsor
   fixture_to(path, fx)
 
   cols <- c("Year", "Number of DAFs")
   out <- dplyr::collect(dataloader(path, cols))
 
-  expect_false(any(out$`Number of DAFs` > 50000, na.rm = TRUE))
+  expect_true(190193L %in% out$`Number of DAFs`)
   expect_true(all(!is.na(out$`Number of DAFs`)))
 })
 

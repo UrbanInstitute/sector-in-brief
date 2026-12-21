@@ -33,16 +33,17 @@ dataloader <- function(path, cols = NULL) {
   }
   data_select <- if (is.null(cols)) ds else dplyr::select(ds, dplyr::all_of(cols))
 
-  if ("Number of DAFs" %in% cols) {
-    data_select <- dplyr::filter(data_select, `Number of DAFs` <= 50000)
-  } else if ("Total Assets" %in% cols) {
+  if ("Total Assets" %in% cols) {
     data_select <- dplyr::filter(data_select, `Total Assets` <= 1e14)
   }
-  # daf.parquet covers every BMF-active cell (dollar metrics are NA for
-  # no-DAF cells). Dollar-metric DAF views must exclude those so breakdowns
-  # don't render $0 entries; DAF Proportion keeps them as the denominator.
+  # daf.parquet covers every BMF-active cell (the fund count and the dollar
+  # metrics are NA for no-DAF cells). Count and dollar DAF views must exclude
+  # those so breakdowns don't render 0 entries; DAF Proportion keeps them as
+  # the denominator. The fund count has no upper limit here: the data build
+  # blanks counts that are reporting errors (ADR 0062), and a limit would
+  # also hide the largest sponsors.
   if (grepl("daf\\.parquet$", path)) {
-    dollar_col <- intersect(c("Total Contributions", "Total Grants", "Total Value"), cols)
+    dollar_col <- intersect(c("Number of DAFs", "Total Contributions", "Total Grants", "Total Value"), cols)
     if (length(dollar_col) == 1 && !("Has DAF" %in% cols)) {
       data_select <- dplyr::filter(data_select, !is.na(!!rlang::sym(dollar_col)))
     }
